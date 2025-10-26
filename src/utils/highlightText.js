@@ -20,9 +20,10 @@ function escapeHtml(text) {
  * @param {string} text - The text to highlight
  * @param {string} query - The search query
  * @param {boolean} isCurrent - Whether this is the current active match
+ * @param {boolean} caseSensitive - Whether to match case-sensitively
  * @returns {string} HTML string with highlighted matches (XSS-safe)
  */
-export function highlightText(text, query, isCurrent = false) {
+export function highlightText(text, query, isCurrent = false, caseSensitive = false) {
   if (!query || !text) {
     return text
   }
@@ -30,7 +31,8 @@ export function highlightText(text, query, isCurrent = false) {
   const escapedText = escapeHtml(text)
   const escapedQuery = escapeHtml(query)
 
-  const regex = new RegExp(`(${escapeRegex(escapedQuery)})`, 'gi')
+  const flags = caseSensitive ? 'g' : 'gi'
+  const regex = new RegExp(`(${escapeRegex(escapedQuery)})`, flags)
   const highlightClass = isCurrent
     ? 'bg-orange-400 text-black font-semibold px-0.5 rounded'
     : 'bg-yellow-300 text-black px-0.5 rounded'

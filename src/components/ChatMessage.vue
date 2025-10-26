@@ -68,13 +68,13 @@ const getHighlightedField = (fieldName) => {
   return computed(() => {
     const query = messagesStore.searchQuery
     const fieldValue = props.item[fieldName]
-    
+
     if (!query) {
       return fieldValue
     }
 
     const isCurrent = isCurrentMatch.value && messagesStore.currentMatch.field === fieldName
-    return highlightText(fieldValue, query, isCurrent)
+    return highlightText(fieldValue, query, isCurrent, messagesStore.isCaseSensitive)
   })
 }
 

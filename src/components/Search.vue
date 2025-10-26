@@ -77,6 +77,18 @@ function handleKeydown(event) {
     </div>
 
     <button
+      @click="messagesStore.isCaseSensitive = !messagesStore.isCaseSensitive"
+      :class="{
+        'bg-blue-500 text-white': messagesStore.isCaseSensitive,
+        'bg-gray-200 text-gray-700': !messagesStore.isCaseSensitive
+      }"
+      class="px-2 py-1 rounded text-sm font-semibold hover:opacity-80 transition-all"
+      title="Toggle case-sensitive search"
+    >
+      Aa
+    </button>
+
+    <button
       v-if="localSearch"
       @click="handleClear"
       class="p-1 hover:bg-gray-200 rounded transition-colors"

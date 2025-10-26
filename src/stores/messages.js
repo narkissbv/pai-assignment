@@ -6,18 +6,15 @@ export const useMessages = defineStore('messages', () => {
   const messages = ref(msgs)
   const searchQuery = ref('')
   const currentMatchIndex = ref(0)
+  const isCaseSensitive = ref(false)
 
   const matches = computed(() => {
-    const query = searchQuery.value.toLowerCase().trim()
-    
-    if (!query) {
-      return []
-    }
+    const query = isCaseSensitive.value ? searchQuery.value.trim() : searchQuery.value.toLowerCase().trim()
+    if (!query) return []
 
     const foundMatches = []
-
     messages.value.forEach((message) => {
-      if (message.from && message.from.toLowerCase().includes(query)) {
+      if (message.from && (isCaseSensitive.value ? message.from.includes(query) : message.from.toLowerCase().includes(query))) {
         foundMatches.push({
           messageId: message.id,
           field: 'from',
@@ -25,7 +22,7 @@ export const useMessages = defineStore('messages', () => {
         })
       }
 
-      if (message.text && message.text.toLowerCase().includes(query)) {
+      if (message.text && (isCaseSensitive.value ? message.text.includes(query) : message.text.toLowerCase().includes(query))) {
         foundMatches.push({
           messageId: message.id,
           field: 'text',
@@ -33,7 +30,7 @@ export const useMessages = defineStore('messages', () => {
         })
       }
 
-      if (message.created && message.created.toLowerCase().includes(query)) {
+      if (message.created && (isCaseSensitive.value ? message.created.includes(query) : message.created.toLowerCase().includes(query))) {
         foundMatches.push({
           messageId: message.id,
           field: 'created',
@@ -85,6 +82,7 @@ export const useMessages = defineStore('messages', () => {
     hasMatches,
     currentMatch,
     currentMatchIndex,
+    isCaseSensitive,
     setSearchQuery,
     nextMatch,
     previousMatch,

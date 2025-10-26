@@ -3,7 +3,7 @@
     "id": "msg_0",
     "direction": "INCOMING",
     "incoming": true,
-    "from": "Jane Smith",
+    "from": "Jane Smith 01",
     "initials": "A",
     "text": "I need to cancel my order.",
     "entityType": "MESSAGE",
